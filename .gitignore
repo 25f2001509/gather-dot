@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+*.tsbuildinfo
+test-results/
+playwright-report/
+.cloud-data/
+cloud/.env*
+!cloud/.env.example
+.DS_Store

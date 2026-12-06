@@ -1,0 +1,16 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci && npx playwright install --with-deps chromium
+COPY . .
+ARG VITE_PEER_HOST
+ARG VITE_PEER_PORT
+ARG VITE_PEER_PATH
+ARG VITE_ICE_CONFIG_URL
+RUN npm run build && mkdir -p /data && chown -R node:node /app /data /root/.cache/ms-playwright
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
+RUN mv /root/.cache/ms-playwright /opt/playwright && chmod -R a+rX /opt/playwright
+ENV PORT=8790 RECORDER_DATA_PATH=/data
+USER node
+EXPOSE 8790
+CMD ["node", "cloud/recorder-service.mjs"]

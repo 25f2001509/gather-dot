@@ -1,0 +1,12 @@
+# Netlify build settings. The ice function hands calls their STUN/TURN
+# servers; add relay credentials in Netlify's environment variables (see the
+# README section "Connecting across networks").
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  VITE_ICE_CONFIG_URL = "/.netlify/functions/ice"
+
+[functions]
+  directory = "netlify/functions"

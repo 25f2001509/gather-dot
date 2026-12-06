@@ -1,0 +1,8 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY cloud ./cloud
+RUN mkdir -p /data && chown -R node:node /data
+ENV PORT=8788 CLOUD_STATE_PATH=/data/coordinator.enc
+USER node
+EXPOSE 8788
+CMD ["node", "cloud/server.mjs"]
